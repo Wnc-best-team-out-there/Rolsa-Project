@@ -1,0 +1,21 @@
+export default function NavBar() {
+    return (
+        <nav className="border-b border-stone-300 bg-stone-50 dark:border-slate-700 dark:bg-slate-900">
+            <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+                <a href="/" className="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
+                    RZA project
+                </a>
+
+                <ul className="hidden items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 sm:flex">
+                    <li><a className="transition hover:text-slate-900 dark:hover:text-white" href="/">Home</a></li>
+                    <li><a className="transition hover:text-slate-900 dark:hover:text-white" href="/about">About</a></li>
+                    <li><a className="transition hover:text-slate-900 dark:hover:text-white" href="/contact">Contact</a></li>
+                </ul>
+
+                <button className="rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500">
+                    Login
+                </button>
+            </div>
+        </nav>
+    )
+}

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --text-color: #1f2937;
+  color: var(--text-color);
+  background-color: #f5f3eb;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-color: #f1f5f9;
+    color: var(--text-color);
+    background-color: #0b1220;
+  }
+}
