@@ -1,6 +1,6 @@
-# 📜 RZA Project
+# 📜 Rolsa technologies Project
 
-This repository contains the RZA project for Team 3. It includes the React presentation, the Flask middleware, reusable components, Tailwind CSS styling, and the project database.
+This repository contains the Rolsa technologies project for Team 3. It includes the React presentation, the Flask middleware, reusable components, Tailwind CSS styling, and the project database.
 
 The first project setup is complete. React, Vite, Tailwind CSS, Flask, components, and the initial SQLite database structure are already included.
 
