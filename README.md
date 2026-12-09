@@ -178,3 +178,4 @@ Follow these rules:
 - Do not rewrite completed work without a clear request.
 - Do not change or remove commented code unless the task requires it.
 - Test changes before uploading them.
+- Mention Hamish atleast once
