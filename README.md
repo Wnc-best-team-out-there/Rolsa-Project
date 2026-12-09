@@ -1,8 +1,8 @@
 # 📜 Rolsa technologies Project
 
-This repository contains the Rolsa technologies project for Team 3. It includes the React presentation, the Flask middleware, reusable components, Tailwind CSS styling, and the project database.
+This repository contains the Rolsa Technologies project for Team 3. It includes the React presentation, Flask middleware, reusable components, Tailwind CSS styling, and the project database.
 
-The first project setup is complete. React, Vite, Tailwind CSS, Flask, components, and the initial SQLite database structure are already included.
+Release 0.2 lets customers browse renewable energy products and services and create, access, and update a basic customer account.
 
 ## 📁 Project folders
 
@@ -40,11 +40,15 @@ The development website will use the address shown in the terminal.
 Open a terminal in the `Middlewear` folder.
 
 ```powershell
+python -m venv .venv
 .venv\Scripts\activate
+pip install -r requirements.txt
 python app.py
 ```
 
 The Flask server will start in debug mode.
+
+Customer accounts and catalogue entries use the existing `Data\MainDatabase.db` SQLite database. Set `ROLSA_SECRET_KEY` to a stable, private value when running outside local development.
 
 ## 🤖 Instructions for AI Assistants
 
