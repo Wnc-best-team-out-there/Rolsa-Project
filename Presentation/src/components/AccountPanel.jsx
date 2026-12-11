@@ -13,9 +13,12 @@ async function sendRequest(url, method = 'GET', values) {
         options.headers['Content-Type'] = 'application/json'
         options.body = JSON.stringify(values)
     }
+    console.log(url)
+    console.log(options)
 
     const response = await fetch(url, options)
     const data = await response.json()
+    console.log(data)
     if (!response.ok) {
         throw new Error(data.error || 'Something went wrong. Please try again.')
     }
@@ -62,9 +65,9 @@ export default function AccountPanel() {
         setMessage('')
         setIsSubmitting(true)
 
-        let url = '/api/accounts/login'
+        let url = 'http://localhost:5000/api/accounts/login'
         let method = 'POST'
-        let values = { email: form.email, password: form.password }
+        let values = { email: form.email, pass: form.password }
 
         if (account) {
             url = '/api/accounts/me'

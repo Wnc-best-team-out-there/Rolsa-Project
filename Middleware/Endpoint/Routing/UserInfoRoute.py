@@ -25,7 +25,7 @@ def get_all_users():
     # Return the list of event type names
     return jsonify(nb), 200
 
-@user_route.route("/api/login", methods=["POST"])
+@user_route.route("/api/accounts/login", methods=["POST"])
 def login():
 
     request_data = request.args.to_dict()
