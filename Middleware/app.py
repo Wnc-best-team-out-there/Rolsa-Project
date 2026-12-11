@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """
  ______                                   __     
 /\__  _\                                /'__`\   
@@ -17,11 +18,21 @@ Some elements have been commented out, dont touch it
 from flask import Flask
 # from Endpoint.Routing.EventTypeRoute import event_type_route
 
+=======
+# Import Flask and the Event Type Blueprint
+from flask import Flask
+from Endpoint.Routing.UserInfoRoute import user_route
+>>>>>>> 593855087d70120020644c9ca205c46f1c9d5edb
 # Initialise the Flask application
 app = Flask(__name__)
 
 # Register the Event Type Blueprint
+<<<<<<< HEAD
 #app.register_blueprint(event_type_route)
+=======
+app.register_blueprint(user_route)
+
+>>>>>>> 593855087d70120020644c9ca205c46f1c9d5edb
 
 # Start the Flask server
 if __name__ == "__main__":
