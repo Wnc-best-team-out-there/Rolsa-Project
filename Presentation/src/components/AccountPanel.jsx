@@ -70,12 +70,12 @@ export default function AccountPanel() {
         let values = { email: form.email, pass: form.password }
 
         if (account) {
-            url = '/api/accounts/me'
+            url = 'http://localhost:5000/api/accounts/me'
             method = 'PATCH'
             values = { name: form.name, email: form.email, phone: form.phone }
         } else if (mode === 'register') {
-            url = '/api/accounts'
-            values = { name: form.name, email: form.email, password: form.password }
+            url = 'http://localhost:5000/api/accounts/signup'
+            values = { user: form.name, email: form.email, pass: form.password }
         }
 
         try {

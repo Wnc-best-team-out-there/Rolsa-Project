@@ -10,7 +10,7 @@ def get_all_accounts():
         cursor = connection.cursor()
 
         query = """
-        SELECT username,password FROM UserInfo
+        SELECT email,password FROM UserInfo
         """
 
         cursor.execute(query)

@@ -16,7 +16,7 @@ def change_pass(user,newpass):
 
         query = """
         UPDATE UserInfo
-        SET password = ? WHERE username = ?
+        SET password = ? WHERE email = ?
         """
 
         cursor.execute(query, (hash, user,))

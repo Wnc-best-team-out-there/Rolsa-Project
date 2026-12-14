@@ -27,16 +27,16 @@ def get_all_users():
 
 @user_route.route("/api/accounts/login", methods=["POST"])
 def login():
-
-    request_data = request.args.to_dict()
+    request_data = request.get_json(silent=True) or {}
     nb = user_login(request_data)
 
     return jsonify(nb), 200
 
-@user_route.route("/api/signUp", methods=["POST"])
+
+@user_route.route("/api/accounts/signup", methods=["POST"])
 def create_acc():
     
-    request_data = request.args.to_dict()
+    request_data = request.get_json(silent=True) or {}
     check = user_login(request_data)
     if check == False:
         nb = user_signup(request_data)

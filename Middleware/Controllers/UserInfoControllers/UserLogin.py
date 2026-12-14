@@ -7,12 +7,12 @@ def user_login(args):
     # Retrieve records from the Data Link layer
     accounts = get_all_accounts()
     print("pass:", {args.get("pass")})
-    print("user:", {args.get("user")})
+    print("email:", {args.get("email")})
     result = False
     password = args.get("pass")
     passBytes = password.encode('utf-8')
     for i in range(len(accounts)):
-        if args.get("user") == accounts[i]["username"]:
+        if args.get("email") == accounts[i]["email"]:
             if bcrypt.checkpw(passBytes,accounts[i]["password"]):
                 result = True
 
