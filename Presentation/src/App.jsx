@@ -1,18 +1,5 @@
-<<<<<<< HEAD
-import { Routes, Route } from 'react-router-dom'
-import Home from './pages/Home.jsx'
-import About from './pages/About.jsx'
-import Contact from './pages/Contact.jsx'
 
-export default function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/contact" element={<Contact />} />
-    </Routes>
-  )
-=======
+
 import { useEffect, useState } from 'react'
 import AccountPanel from './components/AccountPanel.jsx'
 import ProductCard from './components/ProductCard.jsx'
@@ -78,6 +65,4 @@ export default function App() {
             <AccountPanel />
         </>
     )
->>>>>>> 593855087d70120020644c9ca205c46f1c9d5edb
-}
-
+}   

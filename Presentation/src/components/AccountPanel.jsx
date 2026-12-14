@@ -62,7 +62,7 @@ export default function AccountPanel() {
         setMessage('')
         setIsSubmitting(true)
 
-        let url = '/api/accounts/login'
+        let url = 'http://localhost:5000/api/accounts/login'
         let method = 'POST'
         let values = { email: form.email, password: form.password }
 
