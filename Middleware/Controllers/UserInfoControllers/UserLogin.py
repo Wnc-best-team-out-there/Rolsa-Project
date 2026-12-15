@@ -1,20 +1,27 @@
 from DataLink.GetUserInfo import get_all_accounts
-import json
+from flask import session
 import bcrypt
-# Controller function to retrieve all event types
+
 def user_login(args):
+    if not args:
+        return False
 
-    # Retrieve records from the Data Link layer
-    accounts = get_all_accounts()
-    result = False
+    username = args.get("user")
     password = args.get("pass")
-    passBytes = password.encode('utf-8')
-    for i in range(len(accounts)):
-        if args.get("user") == accounts[i]["username"]:
-            if bcrypt.checkpw(passBytes,accounts[i]["password"]):
-                result = True
+    if not username or not password:
+        return False
 
+    accounts = get_all_accounts()
+    pass_bytes = password.encode("utf-8")
 
-    # Return the records to the Endpoint layer
-    return result
+    for account in accounts:
+        if account.get("Username") == username:
+            stored_hash = account.get("Password")
+            if stored_hash and bcrypt.checkpw(pass_bytes, stored_hash):
+                user_id = account.get("UserID")
+                session.clear()
+                if user_id is not None:
+                    session["user_id"] = user_id # creates new session if UserID exists
+                return True
 
+    return False

@@ -11,12 +11,11 @@ def user_changePassword(args):
     password = args.get("pass")
     passBytes = password.encode('utf-8')
     for i in range(len(accounts)):
-        if args.get("user") == accounts[i]["username"]:
-            if bcrypt.checkpw(passBytes,accounts[i]["password"]):
+        if args.get("user") == accounts[i]["Username"]:
+            if bcrypt.checkpw(passBytes,accounts[i]["Password"]):
                 print("for fun!")
                 accounts = change_pass(args.get("user"),args.get("new_pass"))
 
 
     # Return the records to the Endpoint layer
     return accounts
-

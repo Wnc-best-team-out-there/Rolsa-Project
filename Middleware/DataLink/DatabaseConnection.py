@@ -1,6 +1,6 @@
 import sqlite3
 
-DATABASE_PATH = "./Data/UserDatabase.db"
+DATABASE_PATH = "./Data/database.db"
 
 def get_database_connection():
     connection = sqlite3.connect(DATABASE_PATH)

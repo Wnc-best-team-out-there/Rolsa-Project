@@ -15,8 +15,8 @@ def change_pass(user,newpass):
         hash=bcrypt.hashpw(bytes,salt)
 
         query = """
-        UPDATE UserInfo
-        SET password = ? WHERE username = ?
+        UPDATE Users
+        SET Password = ? WHERE Username = ?
         """
 
         cursor.execute(query, (hash, user,))

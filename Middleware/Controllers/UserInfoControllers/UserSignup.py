@@ -9,4 +9,3 @@ def user_signup(args):
 
     # Return the records to the Endpoint layer
     return accounts
-

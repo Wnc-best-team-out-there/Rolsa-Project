@@ -15,7 +15,7 @@ def create_account(user,password,email):
         hash=bcrypt.hashpw(bytes,salt)
 
         query = """
-        INSERT INTO UserInfo (username, password, email)
+        INSERT INTO Users (Username, Password, Email)
         VALUES (?, ?, ?)
         """
 
