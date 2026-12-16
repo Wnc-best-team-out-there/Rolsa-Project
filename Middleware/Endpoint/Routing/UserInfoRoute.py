@@ -5,6 +5,7 @@ from Controllers.UserInfoControllers.RetrieveUserInfo import retrieve_user_info
 from Controllers.UserInfoControllers.UserLogin import user_login
 from Controllers.UserInfoControllers.UserSignup import user_signup
 from Controllers.UserInfoControllers.UserChangePass import user_changePassword
+from Controllers.UserInfoControllers.UserGetName import user_getname
 
 # Initialise the Event Type Blueprint
 user_route = Blueprint("user_route", __name__)
@@ -63,6 +64,7 @@ def logout_user():
 @user_route.route("/api/me", methods=["GET"])
 def get_current_user():
     user_id = session.get("user_id")
+    username = user_getname(user_id)
     if user_id is None:
         return jsonify({"authenticated": False, "user_id": None}), 401
-    return jsonify({"authenticated": True, "user_id": user_id}), 200
+    return jsonify({"authenticated": True, "user_id": user_id,"username":username}), 200

@@ -1,8 +1,83 @@
-
-
 import { useEffect, useState } from 'react'
 import AccountPanel from './components/AccountPanel.jsx'
 import ProductCard from './components/ProductCard.jsx'
+
+const emptyForm = {
+    username: '',
+    email: '',
+    password: '',
+}
+
+
+export  function changeMode(nextMode) {
+    setMode(nextMode)
+    setForm(emptyForm)
+    setError('')
+    setMessage('')
+}
+
+export  async function syncSessionUser(fallbackName) {
+    const me = await fetchCurrentUser()
+    if (me?.authenticated) {
+        setSessionUser({
+            userId: me.user_id,
+            label: me.username ?? fallbackName,
+        })
+    } else {
+        setSessionUser({ userId: null, label: fallbackName })
+    }
+    setForm(emptyForm)
+}
+
+// Sign in or create an account depending on the selected tab
+export  async function handleSubmit(event) {
+    event.preventDefault()
+    setError('')
+    setMessage('')
+    setIsSubmitting(true)
+
+    const name = form.username.trim()
+
+    try {
+        if (mode === 'register') {
+            await signUpUser(name, form.email, form.password)
+            const loggedIn = await loginUser(name, form.password)
+            if (loggedIn) {
+                await syncSessionUser(name)
+                setMessage('Your account has been created and you are signed in.')
+            } else {
+                setForm(emptyForm)
+                setMode('login')
+                setMessage('Your account has been created. Please sign in.')
+            }
+        } else {
+            const isValid = await loginUser(name, form.password)
+            if (!isValid) {
+                setError('Incorrect username or password.')
+                return
+            }
+            await syncSessionUser(name)
+            setMessage('You are signed in.')
+        }
+    } catch (requestError) {
+        setError(requestError.message)
+    } finally {
+        setIsSubmitting(false)
+    }
+}
+
+export async function handleLogout() {
+    setError('')
+    try {
+        await logoutUser()
+    } finally {
+        setSessionUser(null)
+        setForm(emptyForm)
+        setMode('login')
+        setMessage('You have been signed out.')
+    }
+}
+
 
 export default function App() {
     const [products, setProducts] = useState([])
@@ -21,6 +96,43 @@ export default function App() {
             .catch(() => setCatalogError('The catalogue is unavailable right now. Please try again later.'))
             .finally(() => setIsLoading(false))
     }, [])
+    const [sessionUser, setSessionUser] = useState(null)
+    const [isCheckingSession, setIsCheckingSession] = useState(true)
+    const [form, setForm] = useState(emptyForm)
+    const [mode, setMode] = useState('login')
+    const [error, setError] = useState('')
+    const [message, setMessage] = useState('')
+    const [isSubmitting, setIsSubmitting] = useState(false)
+    const sessionInfos = [sessionUser,isCheckingSession,form,mode,error,message,isSubmitting]
+    
+    useEffect(() => {
+        let isMounted = true
+
+        async function loadSession() {
+            try {
+                const me = await fetchCurrentUser()
+                if (isMounted && me?.authenticated) {
+                    setSessionUser({
+                        userId: me.user_id,
+                        label: me.username ?? `User #${me.user_id}`,
+                    })
+                }
+            } finally {
+                if (isMounted) {
+                    setIsCheckingSession(false)
+                }
+            }
+        }
+
+        loadSession()
+        return () => {
+            isMounted = false
+        }
+    }, [])
+        function updateField(event) {
+        setForm({ ...form, [event.target.name]: event.target.value })
+    }
+
 
     return (
         <>
@@ -62,7 +174,7 @@ export default function App() {
                 </div>
             </section>
 
-            <AccountPanel />
+            <AccountPanel sessioninfo={sessionInfos}/>
         </>
     )
 }   
